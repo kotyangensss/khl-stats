@@ -249,15 +249,15 @@ function HomeContent({
   }, [showNearest]);
 
   useEffect(() => {
-    const loadStandings = () =>
-      fetch("/api/standings")
-        .then((res) => res.json() as Promise<StandingsData>)
-        .then((json) => setStandings(json.teamsById))
-        .catch(() => { });
-    loadStandings();
-    const timer = window.setInterval(loadStandings, 300_000);
-    return () => window.clearInterval(timer);
-  }, []);
+  const loadStandings = () => fetch("/api/standings", { cache: "no-store" })
+    .then((res) => res.json() as Promise<StandingsData>)
+    .then((json) => setStandings(json.teamsById))
+    .catch(() => {});
+
+  // первая порция уже пришла с сервера в initialStandings, поэтому сразу не запрашиваем
+  const timer = window.setInterval(loadStandings, 300_000);
+  return () => window.clearInterval(timer);
+}, []);
 
   const nearestDayKey = useMemo(() => dayKey(nearest.date), [nearest.date]);
 

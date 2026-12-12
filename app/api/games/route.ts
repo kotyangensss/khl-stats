@@ -4,6 +4,7 @@ import { currentMonthKey, isValidMonthKey, monthWindow, sortGamesByDateAndTime }
 import type { Game } from "@/lib/types";
 
 export const revalidate = 0;
+export const dynamic = "force-dynamic";
 
 type Scope = "upcoming" | "past";
 type PrismaGame = Omit<Game, "date" | "liveUpdatedAt"> & { date: Date; liveUpdatedAt?: Date | null };
@@ -46,5 +47,5 @@ export async function GET(request: NextRequest) {
     scope,
     month,
     teamId
-  });
+  }, { headers: { "Cache-Control": "no-store" } });
 }
